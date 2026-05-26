@@ -1,0 +1,408 @@
+/* =============================================================
+   RESET & BASE
+   ============================================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* =============================================================
+   DESIGN TOKENS — Balanced Mixed Palette
+   All five colours used deliberately throughout the UI
+   ============================================================= */
+:root {
+  /* ── Raw brand palette ── */
+  --beige:    #F2E5C6;   /* champagne — text, headings            */
+  --sand:     #E2D9A0;   /* sand gold — tags, labels, accents     */
+  --burgundy: #75162D;   /* burgundy  — buttons, logo, borders    */
+  --maroon:   #560B18;   /* maroon    — card backgrounds          */
+  --wine:     #3B010B;   /* deep wine — page background           */
+
+  /* ── Surfaces ── */
+  --bg:          #160208;
+  --bg-grad:     linear-gradient(155deg, #2A0510 0%, #160208 50%, #0D0004 100%);
+
+  /* Semester cards — each one gets a unique dark tint */
+  --sem1-bg:     #2A0A14;   /* warm maroon tint   */
+  --sem2-bg:     #1E0C18;   /* cooler wine tint   */
+  --sem3-bg:     #260810;   /* deep ruby tint     */
+  --sem4-bg:     #1A0B12;   /* darkest maroon     */
+
+  --surface:     #2A0A14;   /* default card bg    */
+  --surface-2:   #380E1C;   /* hover / inner fill */
+  --surface-3:   #46122A;   /* lighter accent     */
+
+  --border:      rgba(226,217,160,.12);   /* sand-tinted border  */
+  --border-mid:  rgba(226,217,160,.22);   /* visible border      */
+  --border-hot:  rgba(226,217,160,.45);   /* hover border        */
+
+  /* ── Text ── */
+  --text:       var(--beige);
+  --text-mid:   rgba(242,229,198,.70);
+  --text-soft:  rgba(242,229,198,.38);
+
+  /* ── Accent colours ── */
+  --gold:        var(--sand);
+  --gold-dim:    rgba(226,217,160,.10);
+  --gold-glow:   0 0 22px rgba(226,217,160,.22);
+
+  --burg-glow:   0 0 20px rgba(117,22,45,.50);
+  --burg-glow-lg:0 0 40px rgba(117,22,45,.60);
+
+  /* ── Shadows ── */
+  --shadow-sm:   0 2px 14px rgba(0,0,0,.45);
+  --shadow-md:   0 6px 30px rgba(0,0,0,.55);
+  --shadow-lg:   0 14px 50px rgba(0,0,0,.68);
+
+  /* ── Shape ── */
+  --radius-sm:  8px;
+  --radius-md:  14px;
+  --radius-lg:  22px;
+
+  /* ── Type ── */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Lato', 'Helvetica Neue', sans-serif;
+
+  /* ── Motion ── */
+  --ease: cubic-bezier(.4,0,.2,1);
+}
+
+/* =============================================================
+   GLOBAL
+   ============================================================= */
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  background-image: var(--bg-grad);
+  background-attachment: fixed;
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+/* Soft radial bloom — beige-gold hue instead of pure burgundy */
+body::before {
+  content: "";
+  position: fixed;
+  top: -140px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 420px;
+  background: radial-gradient(ellipse,
+    rgba(226,217,160,.07) 0%,
+    rgba(117,22,45,.12)   40%,
+    transparent           75%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* =============================================================
+   LAYOUT
+   ============================================================= */
+#app {
+  position: relative;
+  z-index: 1;
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* =============================================================
+   HEADER
+   ============================================================= */
+#site-header { padding: 44px 0 20px; }
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Logo icon: sand-gold gradient — a beige/sand element in the header */
+.logo-icon {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--sand) 0%, #C8BA70 100%);
+  color: var(--wine);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--gold-glow), var(--shadow-sm);
+  border: 1px solid rgba(226,217,160,.30);
+}
+
+.site-title {
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 700;
+  /* Gold-to-beige gradient text */
+  background: linear-gradient(120deg, var(--sand) 0%, var(--beige) 60%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.15;
+  letter-spacing: -0.2px;
+}
+
+.site-sub {
+  font-size: 11px;
+  color: var(--text-soft);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+/* back button removed — single-screen design */
+
+.hidden { display: none !important; }
+
+/* breadcrumb removed — single-screen design */
+
+/* =============================================================
+   SEARCH — sand-gold focus ring
+   ============================================================= */
+.search-wrap {
+  position: relative;
+  margin-bottom: 28px;
+}
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-soft);
+  pointer-events: none;
+}
+#search {
+  width: 100%;
+  padding: 13px 18px 13px 46px;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  background: var(--surface);
+  border: 1px solid var(--border-mid);
+  border-radius: 50px;
+  color: var(--text);
+  outline: none;
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+  box-shadow: var(--shadow-sm);
+}
+#search:focus {
+  border-color: var(--sand);
+  box-shadow: var(--gold-glow), var(--shadow-sm);
+}
+#search::placeholder { color: var(--text-soft); }
+
+/* =============================================================
+   SEMESTER CARDS — each gets a unique tinted background
+   ============================================================= */
+.sem-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow .28s var(--ease), border-color .28s var(--ease);
+  animation: fadeUp .38s var(--ease) both;
+}
+/* Unique colours per semester */
+.sem-card:nth-child(1) { background: var(--sem1-bg); }
+.sem-card:nth-child(2) { background: var(--sem2-bg); }
+.sem-card:nth-child(3) { background: var(--sem3-bg); }
+.sem-card:nth-child(4) { background: var(--sem4-bg); }
+
+.sem-card:hover {
+  border-color: var(--border-hot);
+  box-shadow: var(--gold-glow), var(--shadow-md);
+}
+
+/* ── Semester header ── */
+.sem-header {
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 22px;
+  text-align: left;
+  transition: background .2s var(--ease);
+  gap: 12px;
+}
+.sem-header:hover { background: rgba(226,217,160,.04); }
+
+.sem-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Tag: sand gold pill — uses the sand colour prominently */
+.sem-tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--wine);
+  background: var(--sand);
+  padding: 3px 10px;
+  border-radius: 20px;
+  display: inline-block;
+  width: fit-content;
+}
+
+.sem-name {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--beige);
+  letter-spacing: -0.2px;
+}
+
+.sem-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.sem-count {
+  font-size: 12px;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+.chevron {
+  color: var(--sand);
+  transition: transform .32s var(--ease);
+  flex-shrink: 0;
+}
+.sem-card.is-open .chevron { transform: rotate(180deg); }
+
+/* ── Accordion body ── */
+.sem-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .42s var(--ease);
+  border-top: 0px solid var(--border);
+}
+.sem-card.is-open .sem-body {
+  max-height: 700px;
+  border-top: 1px solid var(--border);
+}
+
+/* =============================================================
+   SUBJECT GRID — compact cards inside accordion
+   Each card uses a colour from the palette on hover
+   ============================================================= */
+.subj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  padding: 16px;
+}
+
+.subj-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 12px 14px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 700;
+  color: var(--text-mid);
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background   .22s var(--ease),
+    border-color .22s var(--ease),
+    color        .22s var(--ease),
+    transform    .15s var(--ease),
+    box-shadow   .22s var(--ease);
+  animation: fadeUp .3s var(--ease) both;
+  position: relative;
+  overflow: hidden;
+}
+/* Sand-gold hover — uses the beige+sand colours */
+.subj-card:hover {
+  background: rgba(226,217,160,.10);
+  border-color: var(--sand);
+  color: var(--sand);
+  transform: translateY(-4px);
+  box-shadow: var(--gold-glow), var(--shadow-md);
+}
+.subj-card:active { transform: scale(.96); }
+
+.subj-icon {
+  font-size: 26px;
+  line-height: 1;
+  display: block;
+}
+.subj-name {
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+/* "Open PDF ↗" hint shown at bottom of each card */
+.subj-open-label {
+  font-size: 10px;
+  color: var(--text-soft);
+  letter-spacing: 0.04em;
+  font-weight: 400;
+  margin-top: 2px;
+  transition: color .22s var(--ease);
+}
+.subj-card:hover .subj-open-label { color: var(--sand); }
+
+/* subjects-view section removed — single-screen design */
+
+/* =============================================================
+   EMPTY STATE
+   ============================================================= */
+.empty-msg {
+  text-align: center;
+  color: var(--text-soft);
+  padding: 52px 20px;
+  font-size: 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  animation: fadeUp .3s var(--ease) both;
+}
+.empty-msg strong { color: var(--sand); }
+
+/* =============================================================
+   ANIMATIONS
+   ============================================================= */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* =============================================================
+   RESPONSIVE
+   ============================================================= */
+@media (max-width: 480px) {
+  .site-title       { font-size: 21px; }
+  .subj-view-title  { font-size: 24px; }
+  .subj-grid        { grid-template-columns: repeat(2, 1fr); }
+  .subj-grid--large { grid-template-columns: repeat(2, 1fr); }
+  .sem-name         { font-size: 17px; }
+  .back-btn         { padding: 9px 15px; font-size: 12px; }
+}
